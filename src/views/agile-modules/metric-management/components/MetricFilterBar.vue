@@ -2,56 +2,41 @@
   <div class="metric-filter-bar">
     <div class="filter-item">
       <span class="filter-label">指标名称/编码</span>
-      <BizInput
-        :model-value="keyword"
-        placeholder="请输入指标名称或编码"
-        clearable
-        @update:model-value="handleKeywordChange"
-        @enter="handleSearch"
+      <el-input
+        :model-value="keyword" placeholder="请输入指标名称或编码" clearable style="width: 200px"
+        @update:model-value="handleKeywordChange" @keyup.enter="handleSearch"
       />
     </div>
     <div class="filter-item">
       <span class="filter-label">状态</span>
-      <select
-        class="filter-select"
-        :value="status"
-        @change="handleStatusChange"
+      <el-select
+        :model-value="status" placeholder="全部" clearable style="width: 140px"
+        @update:model-value="handleStatusChange"
       >
-        <option value="">全部</option>
-        <option v-for="item in METRIC_STATUSES" :key="item.value" :value="item.value">
-          {{ item.label }}
-        </option>
-      </select>
+        <el-option v-for="item in METRIC_STATUSES" :key="item.value" :label="item.label" :value="item.value" />
+      </el-select>
     </div>
     <div class="filter-item">
       <span class="filter-label">分类</span>
-      <select
-        class="filter-select"
-        :value="category"
-        @change="handleCategoryChange"
+      <el-select
+        :model-value="category" placeholder="全部" clearable style="width: 140px"
+        @update:model-value="handleCategoryChange"
       >
-        <option value="">全部</option>
-        <option v-for="item in METRIC_CATEGORIES" :key="item.value" :value="item.value">
-          {{ item.label }}
-        </option>
-      </select>
+        <el-option v-for="item in METRIC_CATEGORIES" :key="item.value" :label="item.label" :value="item.value" />
+      </el-select>
     </div>
     <div class="filter-item">
       <span class="filter-label">负责人</span>
-      <select
-        class="filter-select"
-        :value="owner"
-        @change="handleOwnerChange"
+      <el-select
+        :model-value="owner" placeholder="全部" clearable style="width: 140px"
+        @update:model-value="handleOwnerChange"
       >
-        <option value="">全部</option>
-        <option v-for="item in METRIC_OWNERS" :key="item.value" :value="item.value">
-          {{ item.label }}
-        </option>
-      </select>
+        <el-option v-for="item in METRIC_OWNERS" :key="item.value" :label="item.label" :value="item.value" />
+      </el-select>
     </div>
     <div class="filter-actions">
-      <BizButton type="primary" size="small" @click="handleSearch">查询</BizButton>
-      <BizButton size="small" @click="handleReset">重置</BizButton>
+      <el-button type="primary" size="small" @click="handleSearch">查询</el-button>
+      <el-button size="small" @click="handleReset">重置</el-button>
     </div>
   </div>
 </template>
@@ -60,10 +45,10 @@
 import { METRIC_CATEGORIES, METRIC_OWNERS, METRIC_STATUSES } from '../constants';
 
 interface Props {
-  keyword: string;
-  status: string;
-  category: string;
-  owner: string;
+  keyword?: string;
+  status?: string;
+  category?: string;
+  owner?: string;
 }
 
 defineProps<Props>();
@@ -81,16 +66,16 @@ const handleKeywordChange = (value: string) => {
   emit('update:keyword', value);
 };
 
-const handleStatusChange = (e: Event) => {
-  emit('update:status', (e.target as HTMLSelectElement).value);
+const handleStatusChange = (value: string) => {
+  emit('update:status', value);
 };
 
-const handleCategoryChange = (e: Event) => {
-  emit('update:category', (e.target as HTMLSelectElement).value);
+const handleCategoryChange = (value: string) => {
+  emit('update:category', value);
 };
 
-const handleOwnerChange = (e: Event) => {
-  emit('update:owner', (e.target as HTMLSelectElement).value);
+const handleOwnerChange = (value: string) => {
+  emit('update:owner', value);
 };
 
 const handleSearch = () => {
@@ -121,22 +106,6 @@ const handleReset = () => {
       font-size: 14px;
       color: #333;
       white-space: nowrap;
-    }
-
-    .filter-select {
-      min-width: 120px;
-      height: 32px;
-      padding: 0 8px;
-      border: 1px solid #d9d9d9;
-      border-radius: 4px;
-      font-size: 14px;
-      color: #333;
-      background: #fff;
-      outline: none;
-
-      &:focus {
-        border-color: #409eff;
-      }
     }
   }
 

@@ -1,26 +1,35 @@
 <template>
   <div class="metric-table">
-    <BizTable
-      :data="data"
-      :columns="columns"
-      :loading="loading"
-      row-key="code"
-    >
-      <template #code="{ row }">
-        <a class="code-link" @click="handleCodeClick(row)">{{ row.code }}</a>
+    <el-table v-loading="loading" :data="data" row-key="code" border stripe style="width: 100%">
+      <el-table-column prop="code" label="指标编码" width="140">
+        <template #default="{ row }">
+          <a class="code-link" @click="handleCodeClick(row as MetricItem)">{{ row.code }}</a>
+        </template>
+      </el-table-column>
+      <el-table-column prop="name" label="指标名称" min-width="160" />
+      <el-table-column prop="category" label="分类" width="100" />
+      <el-table-column prop="unit" label="单位" width="80" />
+      <el-table-column prop="status" label="状态" width="100">
+        <template #default="{ row }">
+          <span class="status-tag" :class="`status-tag--${(row as MetricItem).status}`">
+            {{ STATUS_TEXT_MAP[(row as MetricItem).status] || row.status }}
+          </span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="owner" label="负责人" width="100" />
+      <el-table-column prop="updatedAt" label="最近更新时间" width="180" />
+      <el-table-column label="操作" width="160" fixed="right">
+        <template #default="{ row }">
+          <div class="action-btns">
+            <el-button size="small" @click="handleEdit(row as MetricItem)">编辑</el-button>
+            <el-button size="small" type="danger" @click="handleDelete(row as MetricItem)">删除</el-button>
+          </div>
+        </template>
+      </el-table-column>
+      <template #empty>
+        <span>暂无数据</span>
       </template>
-      <template #status="{ row }">
-        <span class="status-tag" :class="`status-tag--${row.status}`">
-          {{ STATUS_TEXT_MAP[row.status] || row.status }}
-        </span>
-      </template>
-      <template #actions="{ row }">
-        <div class="action-btns">
-          <BizButton size="small" type="secondary" @click="handleEdit(row)">编辑</BizButton>
-          <BizButton size="small" type="danger" @click="handleDelete(row)">删除</BizButton>
-        </div>
-      </template>
-    </BizTable>
+    </el-table>
   </div>
 </template>
 
@@ -40,24 +49,6 @@ const emit = defineEmits<{
   (e: 'delete', row: MetricItem): void;
   (e: 'code-click', row: MetricItem): void;
 }>();
-
-interface TableColumn {
-  prop: string;
-  label: string;
-  width?: number;
-  fixed?: 'left' | 'right';
-}
-
-const columns: TableColumn[] = [
-  { prop: 'code', label: '指标编码', width: 120 },
-  { prop: 'name', label: '指标名称', width: 160 },
-  { prop: 'category', label: '分类', width: 100 },
-  { prop: 'unit', label: '单位', width: 80 },
-  { prop: 'status', label: '状态', width: 100 },
-  { prop: 'owner', label: '负责人', width: 100 },
-  { prop: 'updatedAt', label: '最近更新时间', width: 160 },
-  { prop: 'actions', label: '操作', width: 160, fixed: 'right' },
-];
 
 const handleCodeClick = (row: MetricItem) => {
   emit('code-click', row);
