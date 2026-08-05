@@ -24,6 +24,30 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/NotFound.vue'),
     meta: { title: '404' },
   },
+  {
+    path: '/metric-management',
+    name: 'MetricManagement',
+    component: () => import('@/views/agile-modules/metric-management/Index.vue'),
+    meta: { title: '指标管理' },
+  },
+  {
+    path: '/metric-management/:code',
+    name: 'MetricDetail',
+    component: () => import('@/views/agile-modules/metric-management/Detail.vue'),
+    meta: { title: '指标详情' },
+  },
+  {
+    path: '/metric-management/:code/edit',
+    name: 'MetricEdit',
+    component: () => import('@/views/agile-modules/metric-management/Edit.vue'),
+    meta: { title: '编辑指标' },
+  },
+  {
+    path: '/metric-management/create',
+    name: 'MetricCreate',
+    component: () => import('@/views/agile-modules/metric-management/Create.vue'),
+    meta: { title: '新增指标' },
+  },
 ];
 
 const router = createRouter({
