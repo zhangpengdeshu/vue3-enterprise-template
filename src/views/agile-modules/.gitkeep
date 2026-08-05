@@ -1,0 +1,2 @@
+# AI Agent 生成的业务代码请放在此目录下
+# 每个业务模块为一个独立 .vue 文件，通过 src/router/index.ts 注册路由
